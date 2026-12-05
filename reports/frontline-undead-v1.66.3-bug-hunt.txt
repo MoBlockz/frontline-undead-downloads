@@ -1,0 +1,134 @@
+﻿Frontline Undead v1.66.3 bug hunt
+
+Scope
+
+The two-hour hunt ran from 14:03:11 to 16:03:11 UTC on 5 December 2026 against commit 8dd2c7c3c60e2d13396af53edb4bbd9f80cad915. Two agents covered match modes and standalone gameplay. Native tests used disposable GameTest saves prepared from the pinned standard or Marketplace release archives. Script replays ran the actual JavaScript extracted from those archives with controlled player and world state. Paths below are relative to this report.
+
+Findings
+
+1. Tank Kit takes more slots than the workbench has
+   Both packaged recipes call for 8 iron blocks, 2 obsidian, 2 redstone and 1 launcher. Shapeless ingredients use one slot per occurrence, so this calls for 13 slots on a 9-slot Vehicle Workbench. Native controls confirmed that six beetroots in one stack did not craft soup, that six separate slots did, and that the add-on's Medkit similarly needed its two bandages in separate slots. The Field Manual control also crafted successfully from the unchanged add-on.
+   Evidence  gameplay-systems/inspect-pack-data.mjs
+             gameplay-systems/hunt-recipe-ingredient-count-full-survival.log lines 50–70
+
+2. A parachute can disable a Totem of Undying
+   Bail out of an airborne helicopter with a Totem in the offhand, something else selected in the main hand, and an empty slot in the inventory. The cosmetic rig stows the Totem and takes the offhand. Under identical lethal damage the player died, while the full-inventory control kept its Totem and survived.
+   Evidence  gameplay-systems/hunt-parachute-offhand-totem-full-survival-attempt-2.log lines 51–63
+             gameplay-systems/hunt-parachute-offhand-totem-market-survival.log lines 51–63
+
+3. Going prone can take away a carried flag
+   Steal a Capture the Flag objective and reach an ordinary three-block-deep crater. Standing at the solid bedrock floor keeps the flag. Going prone on that same floor shifts the rider's reported position below y=-64. The game returns the flag to the enemy base even though the carrier is still on reachable ground.
+   Evidence  match-modes/ctf-prone-bedrock-flag-full-battlefield.log lines 49–61
+             match-modes/ctf-prone-bedrock-flag-market-battlefield.log lines 49–61
+
+4. A normally placed Fuel Dock can leave a nearby car unserviced
+   Place a Fuel Dock normally above a flat floor and stop a car about five blocks away on the same floor. The attendant stayed idle and the car held at 95 percent. The same car at the same spot filled to 100 percent when the dock was placed flush with the floor. The service check compares vehicle height to the crew's position on top of the dock.
+   Evidence  gameplay-systems/hunt-fuel-dock-floor-full-survival.log lines 50–59
+             gameplay-systems/hunt-fuel-dock-floor-market-survival.log lines 50–59
+
+5. Reopening a Survival world mid-horde drops pending enemies
+   Stop and save after the first group has spawned, then reopen before that horde night ends. Existing mobs persisted, but the pending groups and Juggernaut disappeared. A clean native stop and reopen retained the original 10 mobs in the standard edition. The uninterrupted control reached 90 normal enemies and a Juggernaut. A Marketplace repeat also kept a small partial horde and never spawned the boss.
+   Evidence  gameplay-systems/hunt-survival-horde-reopen-full-survival.log lines 50–61
+             gameplay-systems/hunt-survival-horde-reopen-full-survival-reopen.log lines 48–57
+             gameplay-systems/hunt-survival-horde-reopen-market-survival-reopen-attempt-2.log
+
+6. Horde door-breaking rules disagree with the setting and manual
+   In a native Survival horde, a horde-tagged zombie broke a closed spruce door while Hordes break doors and glass was off. With the setting on, a zombie also broke a copper door, although the Field Manual describes wooden doors. The same enclosure stayed intact without a zombie, and an iron door was unaffected. The wood case uses native AI outside the add-on setting. The copper case comes from a broad door filter.
+   Evidence  gameplay-systems/hunt-horde-door-settings-full-survival.log lines 50–66
+             gameplay-systems/hunt-horde-door-settings-market-survival.log lines 50–66
+
+7. A brief disconnect can cost a Zombie Siege comeback
+   A player with zero lives who stays online during wave clear receives three lives. An equivalent player disconnected at the clear is skipped. Shipped-script replay in both editions then ran the reconnect handlers with the old profile and showed that player still had zero lives and was in Spectator after reconnecting during the break. Native Bedrock verified the wave-clear comparison. Simulated players get a new profile when they rejoin, so the replay supplied the saved profile.
+   Evidence  match-modes/siege-reconnect-clear-full-battlefield.log lines 49–73
+             match-modes/siege-offline-comeback.mjs
+
+8. Three kinds of terrain changes remain after round repair
+   Sand placed against a base wall remained where it fell two blocks lower after the round reset. Stationary dirt placed beside it was removed.
+   Water meeting flowing lava created cobblestone away from both sources. Round repair removed the liquids and left that cobblestone.
+   Breaking the Training Yard sign in Survival and resetting the round brought back the sign as a blank block. The untouched Practice Drill sign kept its text.
+   Evidence  match-modes/falling-sand-map-repair-full-battlefield.log
+             hunt-flowing-lava-repair-full-battlefield-attempt-2.log
+             hunt-broken-sign-text-axe-full-battlefield.log
+             match-modes/falling-sand-map-repair-market-battlefield.log
+             hunt-flowing-lava-repair-market-battlefield.log
+             hunt-broken-sign-text-axe-market-battlefield-attempt-2.log
+
+9. Closing a map mid-repair leaves its temporary chunk-loading areas behind
+   Change world modes after an ordinary block placement in a distant, unloaded part of the map, then stop the world just after repair creates temporary ticking areas. On reopen the block got repaired and the saved repair queue cleared. The Bedrock area list still showed all six temporary areas active, taking six of the world's ten slots. An uninterrupted distant repair cleaned up after itself.
+   Evidence  match-modes/map-repair-reopen-native-market-battlefield.log
+             match-modes/map-repair-reopen-native-market-battlefield-reopen.log lines 49–75
+             match-modes/map-repair-reopen-native-full-battlefield-reopen.log lines 49–75
+
+10. Continuous firing can ignore Auto Reload Off
+    Turn Auto Reload off and hold Use on an automatic rifle with spare ammunition until the magazine empties. The same uninterrupted input started a reload. After Use was released, the reload completed and consumed 30 reserve rounds. There was no reload button press.
+    Evidence  gameplay-systems/hunt-auto-reload-off-full-survival.log lines 48–61
+              gameplay-systems/hunt-auto-reload-off-market-survival.log lines 48–61
+
+11. Old mounted-gun cleanup can select the new rifle at deployment
+    When Solo deployment begins while already mounted on a .50 Cal, the previous hotbar selection can carry over. The native fixture placed a .50 Cal in the test lobby, mounted a player who had selected the second slot, and invoked the deployed game's Solo action. The fresh kit put the Field Manual in the first slot, but the old seat cleanup switched the player to the new rifle. An unmounted player deploying with the same initial slot kept the Field Manual selected.
+    Evidence  gameplay-systems/hunt-mounted-kit-selection-full-battlefield.log lines 48–61
+
+12. Capture the Flag can lose rematch invitations after reopening
+    Exact-archive replay of the real result and reset timers showed the same two participants getting two Play Again form requests when the world stays open and getting zero when it reopens during the results. The result and round reset were preserved. A player who reconnects after the result is recorded but before the reset can also miss the invitation, because the list only captured players online at the result. Both conditions reproduced in both editions in the script scheduler.
+    Evidence  match-modes/ctf-rematch-reopen.mjs
+
+13. A very quick save can lose a player's capture credit
+    The team point is saved immediately. The personal capture count saves at the next once-per-second flush. In native Bedrock, capture twice in the same round and stop cleanly just after the second capture. On reopen the team scoreboard kept both points. The final result credited the named player for one capture. The uninterrupted first capture was the control. Both packaged scripts reproduced the same ordering in the save replay.
+    Evidence  gameplay-systems/hunt-ctf-capture-save-full-battlefield.log lines 49–61
+              gameplay-systems/hunt-ctf-capture-save-full-battlefield-reopen.log lines 50–66
+              match-modes/ctf-rematch-reopen.mjs
+
+14. Moving a Fuel Dock with a piston strands the crew registration
+    A native piston moved a working flush Fuel Dock by one block. It still appeared as a Fuel Dock, but the old registry entry disappeared and the same parked car stayed at 95 percent. Running the dock's normal registration function on that exact moved block restored service and filled the same car. The control left the block and car positions unchanged.
+    Evidence  gameplay-systems/hunt-piston-fuel-dock-full-survival-attempt-2.log
+
+15. The Marketplace fighter's forward missile can miss a level target
+    In the native fixture the pilot flew level and aimed directly at a panel about 34 blocks ahead. The Marketplace missile dropped below the panel on two attempts. The exact same setup in the standard edition hit the panel twice. Both editions hit the close 12-block control. The test verified a clear sight line, readable flight chunks, and one actual explosion per shot.
+    Evidence  gameplay-systems/hunt-fighter-forward-target-full-survival.log lines 50–74
+              gameplay-systems/hunt-fighter-forward-target-market-survival.log lines 50–74
+
+16. The ruin placement height skips a confirmed Survival loot site
+    Generate fresh normal Overworld terrain with seed 20261114. Neither edition generated crates in the 392 scanned chunks. Comparison copies that removed only the one-block downward offset generated a native loot crate at x=-16360, y=70, z=-16319 in both editions. The standard-edition result repeated on fresh saves, and all 72 sampled deep-terrain columns matched. The evidence is specific to this site.
+    Evidence  gameplay-systems/hunt-natural-ruin-worldgen-full-survival-stock-attempt-2.log
+              gameplay-systems/hunt-natural-ruin-worldgen-full-survival-surface.log
+              gameplay-systems/hunt-natural-ruin-worldgen-full-survival-stock-attempt-3.log
+              gameplay-systems/hunt-natural-ruin-worldgen-full-survival-surface-attempt-2.log
+              gameplay-systems/hunt-natural-ruin-worldgen-market-survival-stock.log
+              gameplay-systems/hunt-natural-ruin-worldgen-market-survival-surface.log
+              gameplay-systems/compare-natural-ruin-world.mjs
+
+Source locations
+
+1   Tank Kit recipe in tools/survival.mjs, line 323
+2   Rig and offhand handling in src/scripts/parachute.js, lines 19–43
+3   Flag map bounds check in src/battlefield/battlefield.js, line 2859
+4   Vehicle height check in src/scripts/refuel.js, line 107
+5   Volatile horde spawn state in src/scripts/horde.js, lines 43–46 and 98–113
+6   Native door AI in tools/zombies.mjs, lines 1008–1009, and horde door filter in src/scripts/horde.js, lines 163–178
+7   Siege wave revival loop in src/battlefield/battlefield.js, line 2113
+8   Block-change recording in src/battlefield/battlefield.js, lines 1086–1109
+9   Repair area handling in src/battlefield/battlefield.js, lines 1162–1189 and 1260–1263
+10  Empty magazine and Auto Reload handling in src/scripts/main.js, lines 137–161
+11  Hotbar restoration in src/scripts/fifty.js, line 201, and starting-kit selection in src/battlefield/battlefield.js, line 2392
+12  Result and rematch scheduling in src/battlefield/battlefield.js, lines 3749 and 3791
+13  Team and personal capture writes in src/battlefield/battlefield.js, lines 2939 and 3775
+14  Fuel Dock placement registration in src/scripts/refuel.js, line 174
+15  Native projectile definition in the packaged behavior packs under entities/rocket.json
+16  Generated ruin placement height in tools/build.mjs, line 1229
+
+Sustained Bedrock checks
+
+The match runs repeated mode switches, deployments, same-match rejoins, and round cleanup. The Survival runs exercised vehicle service and cleanup of temporary entities and lights during repeated play. Simulated mounted throttle registered as zero, so the vehicle tests used server-controlled relocation to check service interruption.
+
+Standard Battlefield completed 121 match rounds with 322 passing checks.
+    Evidence  hunt-repeated-rounds-full-battlefield-attempt-2.log
+Marketplace Outpost completed 108 match rounds with 288 passing checks.
+    Evidence  hunt-repeated-rounds-market-battlefield-attempt-2.log
+Standard Survival completed 244 vehicle cycles with 2562 passing checks.
+    Evidence  gameplay-systems/hunt-survival-vehicle-lifecycle-full-survival-attempt-3.log
+Marketplace Survival completed 63 vehicle cycles with 662 passing checks.
+    Evidence  gameplay-systems/hunt-survival-vehicle-lifecycle-market-survival.log
+Standard Survival completed 27 combat and cleanup cycles with 248 passing checks.
+    Evidence  soak-full-survival.log
+Marketplace Survival completed 16 combat and cleanup cycles with 147 passing checks.
+    Evidence  soak-market-survival.log
