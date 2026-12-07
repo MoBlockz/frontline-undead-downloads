@@ -4,20 +4,20 @@ Official Minecraft Bedrock Edition download packages for **Frontline Undead**.
 
 > **Backup Reminder:** Always back up your existing Minecraft worlds before installing any `.mcaddon` update.
 
-## Latest Release: `v1.72.0-rc2` (Marketplace Launch Candidate 2)
+## Latest Release: `v1.72.0`
 
 ### Marketplace Edition (Outpost Theme — Fantasy/Sci-Fi, Family-Safe)
-- **World Template (`.mctemplate`):** [FRONTLINE_UNDEAD_MARKETPLACE_Outpost_v1.72.0.mctemplate](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.72.0-rc2/FRONTLINE_UNDEAD_MARKETPLACE_Outpost_v1.72.0.mctemplate)
-- **Ready-to-Play Outpost World (`.mcworld`):** [FRONTLINE_UNDEAD_MARKETPLACE_Outpost_v1.72.0.mcworld](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.72.0-rc2/FRONTLINE_UNDEAD_MARKETPLACE_Outpost_v1.72.0.mcworld)
-- **Standalone Add-On (`.mcaddon`):** [FRONTLINE_UNDEAD_MARKETPLACE_v1.72.0.mcaddon](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.72.0-rc2/FRONTLINE_UNDEAD_MARKETPLACE_v1.72.0.mcaddon)
+- **World Template (`.mctemplate`):** [FRONTLINE_UNDEAD_MARKETPLACE_Outpost_v1.72.0.mctemplate](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.72.0/FRONTLINE_UNDEAD_MARKETPLACE_Outpost_v1.72.0.mctemplate)
+- **Ready-to-Play Outpost World (`.mcworld`):** [FRONTLINE_UNDEAD_MARKETPLACE_Outpost_v1.72.0.mcworld](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.72.0/FRONTLINE_UNDEAD_MARKETPLACE_Outpost_v1.72.0.mcworld)
+- **Standalone Add-On (`.mcaddon`):** [FRONTLINE_UNDEAD_MARKETPLACE_v1.72.0.mcaddon](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.72.0/FRONTLINE_UNDEAD_MARKETPLACE_v1.72.0.mcaddon)
 
 ### Standard Edition (Battlefield Theme)
-- **Ready-to-Play Battlefield World (`.mcworld`):** [FRONTLINE_UNDEAD_Battlefield_v1.72.0.mcworld](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.72.0-rc2/FRONTLINE_UNDEAD_Battlefield_v1.72.0.mcworld)
-- **Standalone Add-On (`.mcaddon`):** [FRONTLINE_UNDEAD_v1.72.0.mcaddon](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.72.0-rc2/FRONTLINE_UNDEAD_v1.72.0.mcaddon)
+- **Ready-to-Play Battlefield World (`.mcworld`):** [FRONTLINE_UNDEAD_Battlefield_v1.72.0.mcworld](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.72.0/FRONTLINE_UNDEAD_Battlefield_v1.72.0.mcworld)
+- **Standalone Add-On (`.mcaddon`):** [FRONTLINE_UNDEAD_v1.72.0.mcaddon](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.72.0/FRONTLINE_UNDEAD_v1.72.0.mcaddon)
 
 ### Checksums
-- **SHA-256 Checksums:** [SHA256SUMS_v1.72.0-rc2.txt](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.72.0-rc2/SHA256SUMS_v1.72.0-rc2.txt)
-- **Release Notes:** [v1.72.0-rc2 Release Page](https://github.com/MoBlockz/frontline-undead-downloads/releases/tag/v1.72.0-rc2)
+- **SHA-256 Checksums:** [SHA256SUMS_v1.72.0.txt](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.72.0/SHA256SUMS_v1.72.0.txt)
+- **Release Notes:** [v1.72.0 Release Page](https://github.com/MoBlockz/frontline-undead-downloads/releases/tag/v1.72.0)
 
 ## How to Import on iPad / iPhone (iPadOS Tip)
 
