@@ -4,24 +4,24 @@ Official Minecraft Bedrock Edition download packages for **Frontline Undead**.
 
 > **Backup Reminder:** Always back up your existing Minecraft worlds before installing any `.mcaddon` update.
 
-## Latest Release: v1.74.2
+## Latest Release: v1.74.3
 
 ### iPad / iPhone Recommended Normal Downloads (Single-Dot Filenames)
-- **Marketplace Outpost Ready-to-Play World (`.mcworld` — uniform `format_version: 2`, short pack folders, fresh UUIDs):** [Frontline_Undead_Outpost_v1_74_2.mcworld](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.74.2/Frontline_Undead_Outpost_v1_74_2.mcworld)
-- **Marketplace Outpost World Template (`.mctemplate`):** [Frontline_Undead_Outpost_v1_74_2.mctemplate](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.74.2/Frontline_Undead_Outpost_v1_74_2.mctemplate)
+- **Marketplace Outpost Ready-to-Play World (`.mcworld` — uniform `format_version: 2`, short pack folders, fresh UUIDs, appears at top of Play list):** [Frontline_Undead_Outpost_v1_74_3.mcworld](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.74.3/Frontline_Undead_Outpost_v1_74_3.mcworld)
+- **Marketplace Outpost World Template (`.mctemplate`):** [Frontline_Undead_Outpost_v1_74_3.mctemplate](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.74.3/Frontline_Undead_Outpost_v1_74_3.mctemplate)
 
 ### Marketplace Edition (Outpost Theme - Fantasy/Sci-Fi, Family-Safe)
-- **World Template (`.mctemplate`):** [FRONTLINE_UNDEAD_MARKETPLACE_Outpost_v1.74.2.mctemplate](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.74.2/FRONTLINE_UNDEAD_MARKETPLACE_Outpost_v1.74.2.mctemplate)
-- **Ready-to-Play Outpost World (`.mcworld`):** [FRONTLINE_UNDEAD_MARKETPLACE_Outpost_v1.74.2.mcworld](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.74.2/FRONTLINE_UNDEAD_MARKETPLACE_Outpost_v1.74.2.mcworld)
-- **Standalone Add-On (`.mcaddon`):** [FRONTLINE_UNDEAD_MARKETPLACE_v1.74.2.mcaddon](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.74.2/FRONTLINE_UNDEAD_MARKETPLACE_v1.74.2.mcaddon)
+- **World Template (`.mctemplate`):** [FRONTLINE_UNDEAD_MARKETPLACE_Outpost_v1.74.3.mctemplate](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.74.3/FRONTLINE_UNDEAD_MARKETPLACE_Outpost_v1.74.3.mctemplate)
+- **Ready-to-Play Outpost World (`.mcworld`):** [FRONTLINE_UNDEAD_MARKETPLACE_Outpost_v1.74.3.mcworld](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.74.3/FRONTLINE_UNDEAD_MARKETPLACE_Outpost_v1.74.3.mcworld)
+- **Standalone Add-On (`.mcaddon`):** [FRONTLINE_UNDEAD_MARKETPLACE_v1.74.3.mcaddon](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.74.3/FRONTLINE_UNDEAD_MARKETPLACE_v1.74.3.mcaddon)
 
 ### Standard Edition (Battlefield Theme)
-- **Ready-to-Play Battlefield World (`.mcworld`):** [FRONTLINE_UNDEAD_Battlefield_v1.74.2.mcworld](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.74.2/FRONTLINE_UNDEAD_Battlefield_v1.74.2.mcworld)
-- **Standalone Add-On (`.mcaddon`):** [FRONTLINE_UNDEAD_v1.74.2.mcaddon](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.74.2/FRONTLINE_UNDEAD_v1.74.2.mcaddon)
+- **Ready-to-Play Battlefield World (`.mcworld`):** [FRONTLINE_UNDEAD_Battlefield_v1.74.3.mcworld](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.74.3/FRONTLINE_UNDEAD_Battlefield_v1.74.3.mcworld)
+- **Standalone Add-On (`.mcaddon`):** [FRONTLINE_UNDEAD_v1.74.3.mcaddon](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.74.3/FRONTLINE_UNDEAD_v1.74.3.mcaddon)
 
 ### Checksums
-- **SHA-256 Checksums:** [SHA256SUMS_v1.74.2.txt](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.74.2/SHA256SUMS_v1.74.2.txt)
-- **Release Notes:** [v1.74.2 Release Page](https://github.com/MoBlockz/frontline-undead-downloads/releases/tag/v1.74.2)
+- **SHA-256 Checksums:** [SHA256SUMS_v1.74.3.txt](https://github.com/MoBlockz/frontline-undead-downloads/releases/download/v1.74.3/SHA256SUMS_v1.74.3.txt)
+- **Release Notes:** [v1.74.3 Release Page](https://github.com/MoBlockz/frontline-undead-downloads/releases/tag/v1.74.3)
 
 ## How to Make iPad / iPhone Downloads Work Normally (1-Tap, One-Time Setup)
 
@@ -30,7 +30,7 @@ By default, iPad Safari saves downloads into **iCloud Drive -> Downloads** (`com
 Change one iPad setting once so every future download works as a normal 1-tap download:
 1. Open iPad **Settings -> Apps -> Safari -> Downloads** and switch from **iCloud Drive** to **On My iPad**.
 2. **Force-close Minecraft** from the App Switcher if it is open.
-3. Tap **`Frontline_Undead_Outpost_v1_74_2.mcworld`** (imports ready-to-play world **FU 1 74 2 Outpost**) or **`Frontline_Undead_Outpost_v1_74_2.mctemplate`** (creates template **FU 1 74 2 Outpost**), then tap the downloaded file once to open in Minecraft.
+3. Tap **`Frontline_Undead_Outpost_v1_74_3.mcworld`** (imports ready-to-play world **FU 1 74 3 Outpost** at the top of your Play list) or **`Frontline_Undead_Outpost_v1_74_3.mctemplate`** (creates template **FU 1 74 3 Outpost**), then tap the downloaded file once to open in Minecraft.
 
 ## What Is Included
 - **5 Playable Outpost / Battlefield Modes:** Capture the Flag, Zombie Siege (15 waves with Sprint/Armored/Night Mist modifiers & multi-phase Juggernaut bosses), Frontline Combat, Grand Clash / Army Clash (200v200 with Commander Horn orders, distinct Medic/Marksman/Heavy/Elite role gear & Combined Arms), and **Vault Raid** (up to **74 AI and/or human teammates** - 75 max human Raiders + 0-74 AI Teammates picker vs 100 fortress guards, with Switch/iPad-safe reserve streaming and Field Medic healing).
